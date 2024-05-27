@@ -5,7 +5,7 @@ interfaces.
 %global sum Tools for using a Web Server Gateway Interface stack
 
 Name:           python-paste
-Version:        3.9.0
+Version:        3.10.1
 Release:        1%{?dist}
 BuildArch:      noarch
 
@@ -16,8 +16,9 @@ BuildArch:      noarch
 # PySourceColor.py, Python
 License:        MIT and ZPLv2.0 and Python and (AFL or MIT) and (MIT or ASL 2.0)
 Summary:        %sum
-URL:            https://github.com/cdent/paste
-Source0:        https://files.pythonhosted.org/packages/source/P/Paste/Paste-%{version}.tar.gz
+URL:            https://github.com/pasteorg/paste
+#Source0:        %%{pypi_source}
+Source0:        https://github.com/pasteorg/paste/archive/%{version}/Paste-%{version}.tar.gz
 
 
 BuildRequires:  python3-devel
@@ -48,7 +49,7 @@ Requires: python3-tempita
 
 
 %prep
-%autosetup -n Paste-%{version} -p1
+%autosetup -n paste-%{version} -p1
 
 # Paste-2.0.3 seems to have a few .py.orig files that don't appear in upstream scm. Let's drop them.
 find . -name "*.orig" -delete
@@ -72,7 +73,6 @@ popd
 
 %check
 export PYTHONPATH=$(pwd)
-export PYTHONWARNINGS="ignore:'cgi':DeprecationWarning"
 # We don't have access to the wider internet in the buildsystem
 py.test-3 -k "not test_paste_website and not test_proxy_to_website and not test_modified"
 
@@ -86,6 +86,15 @@ py.test-3 -k "not test_paste_website and not test_proxy_to_website and not test_
 
 
 %changelog
+* Thu May 02 2024 Ján ONDREJ (SAL) <ondrejj(at)salstar.sk> - 3.10.1-1
+- Update to upstream.
+- Update URL according to redirection on github.
+- Source URL updated to github, unable to download from pypi.
+- CGI warnings have been disabled, no cgi used in this version.
+
+* Mon Apr 29 2024 Ján ONDREJ (SAL) <ondrejj(at)salstar.sk> - 3.10.0-1
+- Update to upstream.
+
 * Fri Apr 05 2024 Ján ONDREJ (SAL) <ondrejj(at)salstar.sk> - 3.9.0-1
 - Update to upstream.
 
